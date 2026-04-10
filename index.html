@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Emergency Alert System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>🚨 AI Emergency Alert System</h1>
+
+    <form method="POST">
+        <textarea name="message" placeholder="Enter your message..." required></textarea>
+
+        <input type="hidden" name="location" id="location">
+
+        <button type="submit">Send Alert</button>
+    </form>
+
+    {% if result %}
+        <p class="result">{{ result }}</p>
+    {% endif %}
+</div>
+
+<script>
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(function(position) {
+            let lat = position.coords.latitude;
+            let lon = position.coords.longitude;
+
+            document.getElementById("location").value =
+                "Latitude: " + lat + ", Longitude: " + lon;
+        });
+    } else {
+        document.getElementById("location").value = "Location not available";
+    }
+</script>
+
+</body>
+</html>
